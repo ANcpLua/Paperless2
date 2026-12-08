@@ -32,7 +32,8 @@ jobs:
 
       - name: Start Docker Services
         run: |
-          docker compose -f compose.yaml up --build -d
+          sudo sysctl -w vm.max_map_count=262144
+          docker compose -f compose.yaml up --build -d || { docker compose -f compose.yaml logs; exit 1; }
         shell: bash
 
       - name: Run Migrations
